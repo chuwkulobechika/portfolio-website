@@ -241,6 +241,6 @@ form?.addEventListener("submit", (event) => {
     `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nCompany: ${company.value.trim() || "Not provided"}\n\nProject context:\n${brief.value.trim()}`
   );
   status.textContent = "Opening your email app with this note ready to send.";
-  const contactEmail = form.dataset.contactEmail || "hello@chukwulobechikadibia.com";
+  const contactEmail = form.dataset.contactEmail || "designlowbae@gmail.com";
   window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 });

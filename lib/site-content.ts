@@ -211,7 +211,7 @@ export const defaultSiteContent: SiteContentMap = {
     copyright: "© 2026 Chukwulobe Chikadibia",
   },
   settings: {
-    contactEmail: "hello@chukwulobechikadibia.com",
+    contactEmail: "designlowbae@gmail.com",
     homeSeo: {
       title: "Chukwulobe Chikadibia | Digital Product Designer",
       description: "Chukwulobe Chikadibia designs thoughtful mobile products, web experiences, interaction systems, and Framer builds.",
