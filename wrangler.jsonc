@@ -10,6 +10,7 @@
     { "pattern": "chukwulobechika.com", "custom_domain": true },
     { "pattern": "www.chukwulobechika.com", "custom_domain": true }
   ],
+  "assets": { "binding": "ASSETS" },
   "d1_databases": [
     {
       "binding": "DB",

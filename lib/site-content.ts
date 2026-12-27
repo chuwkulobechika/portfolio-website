@@ -12,6 +12,8 @@ export type StudioExperiment = {
   description: string;
   category: string;
   image: ImageField;
+  /** Where the card opens, e.g. /studio/ascon/. Leave empty for a card with no write-up. */
+  href?: string;
 };
 export type TextFeature = { title: string; description: string };
 
@@ -109,8 +111,8 @@ export const siteContentKeys: SiteContentKey[] = [
 export const defaultSiteContent: SiteContentMap = {
   home: {
     heroEyebrow: "Digital product designer",
-    heroTitle: "Clarity, built into products.",
-    heroDescription: "Product thinking, interface design, interaction, prototyping, and Framer development for mobile and web.",
+    heroTitle: "Chukwulobe Chikadibia designs mobile and web products that feel clear, taking them from product thinking and interface design to working prototypes and Framer builds.",
+    heroDescription: "My work covers interaction, visual systems, and prototyping. Through Lowbe Studio I also make landing pages, Framer components, and small digital products.",
     heroImage: {
       url: "/assets/hero-system.jpg",
       alt: "Abstract composition of glass, metal, and orange planes representing structure, interaction, and product craft",
@@ -123,12 +125,12 @@ export const defaultSiteContent: SiteContentMap = {
     workTitle: "The decisions are part of the design.",
     studioEyebrow: "Lowbe Studio",
     studioTitle: "The same foundation, with more room to experiment.",
-    studioDescription: "Lowbe Studio is the freelance and experimental extension of Chukwulobe's practice: landing pages, Framer components, interaction studies, concepts, and small digital products.",
+    studioDescription: "Lowbe Studio is the freelance and experimental extension of my practice: landing pages, Framer components, interaction studies, concepts, and small digital products.",
     studioCta: "Enter the studio",
     aboutTitle: "A designer who stays close to the product.",
     aboutParagraphs: [
-      "Chukwulobe Chikadibia is a digital product designer working across mobile and web. His practice combines product thinking, interface design, interaction, prototyping, and Framer development.",
-      "He moves comfortably between focused studio work and full-time product environments, translating early ideas into interfaces that feel considered, useful, and ready to build.",
+      "I am a digital product designer working across mobile and web. My practice combines product thinking, interface design, interaction, prototyping, and Framer development.",
+      "I move comfortably between focused studio work and full-time product environments, translating early ideas into interfaces that feel considered, useful, and ready to build.",
     ],
     aboutFacts: ["Mobile and web", "Product and visual systems", "Prototypes and interaction", "Framer builds"],
     availability: "Open to full-time and select freelance work",
@@ -154,11 +156,13 @@ export const defaultSiteContent: SiteContentMap = {
     heroImage: { url: "/assets/lowbe-hero.jpg", alt: "Folded smoked glass and brushed metal forming a precise abstract studio object" },
     heroPrimaryCta: "Explore the work",
     experimentsTitle: "Work made to test a sharper idea.",
-    experimentsDescription: "Self-directed studies that move between visual identity, interface behavior, responsive systems, and launch storytelling.",
+    experimentsDescription: "Websites and products designed in the studio, from a crypto trading platform to a working farm. Open one to see why it went the way it did.",
     experiments: [
-      { title: "Tension Engine", description: "An interaction study about momentum, resistance, and the point where motion becomes feedback.", category: "Motion system", image: { url: "/assets/lowbe-tension.jpg", alt: "Smoked glass bands moving through precision metal frames" } },
-      { title: "Adaptive Assembly", description: "A modular component language built to stretch across compact and expressive compositions.", category: "Component study", image: { url: "/assets/lowbe-assembly.jpg", alt: "Layered translucent planes and an orange tension surface in a modular installation" } },
-      { title: "Signal Pages", description: "Landing-page directions where typography, product proof, and motion share one clear rhythm.", category: "Web exploration", image: { url: "/assets/brand-explorations.jpg", alt: "Editorial web and brand compositions for two digital product concepts" } },
+      { title: "Ascon", description: "The landing page for a crypto trading platform, built around one glowing eclipse and a single orange action.", category: "Website", image: { url: "/assets/studio-work/ascon-website.webp", alt: "Laptop on an orange velvet seat showing the Ascon landing page, with a glowing yellow eclipse behind the headline" }, href: "/studio/ascon/" },
+      { title: "Ascon dashboard", description: "Balance, open trades and the live chart on one dark screen.", category: "Product design", image: { url: "/assets/studio-work/ascon-dashboard.webp", alt: "Desktop monitor showing the Ascon dashboard with a balance, a candlestick chart and wallet cards" }, href: "/studio/ascon/#quieter-inside" },
+      { title: "Ascon wallet funding", description: "Choose an amount, pick a coin, then confirm and pay.", category: "Product design", image: { url: "/assets/studio-work/ascon-fund-wallet.webp", alt: "Laptop on a dark reflective surface showing the Ascon screen for adding money to a wallet" }, href: "/studio/ascon/#quieter-inside" },
+      { title: "Mossman Integrated Farm", description: "A website for a farm with six divisions, designed to show how they all feed each other.", category: "Website", image: { url: "/assets/studio-work/mossman-hero.webp", alt: "Mossman website homepage with a farmer working in low sunlight and cards for piggery and poultry" }, href: "/studio/mossman/" },
+      { title: "Chima Uzochukwu-Obi", description: "A profile site for a corporate and finance lawyer, with practice areas, background and published writing on one page.", category: "Website", image: { url: "/assets/studio-work/chima-law.webp", alt: "Lawyer website homepage with a large portrait and the headline Corporate law. Financial markets." }, href: "/studio/chima/" },
     ],
     componentsTitle: "Components should reveal how they feel.",
     componentsDescription: "Small working studies for type, state, and physical response. Designed as reusable behavior, not static decoration.",
@@ -185,9 +189,9 @@ export const defaultSiteContent: SiteContentMap = {
     studioWordmark: "Lowbe Studio",
     primaryLinks: [
       { label: "Work", href: "#work" },
-      { label: "Services", href: "#services" },
+      { label: "Shots", href: "#shots" },
+      { label: "Studio", href: "/studio/" },
       { label: "About", href: "#about" },
-      { label: "Lowbe Studio", href: "/studio/" },
     ],
     headerCta: { label: "Start a conversation", href: "#contact" },
     studioLinks: [
@@ -197,7 +201,7 @@ export const defaultSiteContent: SiteContentMap = {
     ],
     footerExplore: [
       { label: "Selected work", href: "#work" },
-      { label: "Services", href: "#services" },
+      { label: "Shots", href: "#shots" },
       { label: "About", href: "#about" },
     ],
     footerStudio: [
@@ -215,12 +219,12 @@ export const defaultSiteContent: SiteContentMap = {
     homeSeo: {
       title: "Chukwulobe Chikadibia | Digital Product Designer",
       description: "Chukwulobe Chikadibia designs thoughtful mobile products, web experiences, interaction systems, and Framer builds.",
-      socialImageUrl: "",
+      socialImageUrl: "/assets/share.jpg",
     },
     studioSeo: {
       title: "Lowbe Studio | Experiments by Chukwulobe Chikadibia",
       description: "Lowbe Studio is Chukwulobe Chikadibia's experimental practice for design components, Framer studies, landing pages, interaction systems, and small digital products.",
-      socialImageUrl: "",
+      socialImageUrl: "/assets/share.jpg",
     },
     themeColor: "#050505",
   },

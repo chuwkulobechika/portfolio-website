@@ -14,7 +14,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const published = await listProjects({ publishedOnly: true });
   const nextProject = published.find((item) => item.id !== id) ?? null;
   const content = await getSiteContentMap("draft");
-  return new Response(renderCaseStudy(project, nextProject, content), {
+  return new Response(renderCaseStudy(project, nextProject, published, content), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store" },
   });
 }

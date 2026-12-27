@@ -31,7 +31,7 @@ export async function GET(
       ? published[(index + 1) % published.length]
       : published.find((item) => item.id !== project.id) ?? null;
   const content = await getSiteContentMap("published");
-  return new Response(renderCaseStudy(project, nextProject, content), {
+  return new Response(renderCaseStudy(project, nextProject, published, content, new URL(request.url).origin), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",

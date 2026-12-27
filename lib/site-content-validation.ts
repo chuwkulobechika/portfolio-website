@@ -43,7 +43,7 @@ export const siteContentSchemas = {
   studio: z.object({
     heroEyebrow: text(100), heroTitle: text(100), heroDescription: text(600), heroImage: image,
     heroPrimaryCta: text(80), experimentsTitle: text(180), experimentsDescription: text(600),
-    experiments: z.array(z.object({ title: text(100), description: text(600), category: text(80), image })).min(1).max(12),
+    experiments: z.array(z.object({ title: text(100), description: text(600), category: text(80), image, href: z.union([z.literal(""), linkUrl]).optional() })).min(1).max(12),
     componentsTitle: text(180), componentsDescription: text(600),
     componentFeatures: z.array(z.object({ title: text(100), description: text(180) })).length(3),
     manifesto: text(2000), practiceTitle: text(180), practiceDescription: text(600),

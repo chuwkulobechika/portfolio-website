@@ -1,45 +1,4 @@
-const root = document.documentElement;
-const themeToggle = document.querySelector("[data-theme-toggle]");
-const menuButton = document.querySelector("[data-menu-button]");
-const mobileMenu = document.querySelector("[data-mobile-menu]");
-const form = document.querySelector("[data-contact-form]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-const storedTheme = localStorage.getItem("cc-theme");
-if (storedTheme === "light" || storedTheme === "dark") {
-  root.dataset.theme = storedTheme;
-}
-
-requestAnimationFrame(() => root.classList.add("is-ready"));
-
-themeToggle?.addEventListener("click", () => {
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const isDark = root.dataset.theme ? root.dataset.theme === "dark" : systemDark;
-  const nextTheme = isDark ? "light" : "dark";
-  root.dataset.theme = nextTheme;
-  localStorage.setItem("cc-theme", nextTheme);
-  themeToggle.setAttribute("aria-label", `Switch to ${nextTheme === "dark" ? "light" : "dark"} theme`);
-});
-
-function closeMenu() {
-  if (!mobileMenu || !menuButton) return;
-  mobileMenu.hidden = true;
-  menuButton.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("menu-open");
-}
-
-menuButton?.addEventListener("click", () => {
-  const willOpen = mobileMenu.hidden;
-  mobileMenu.hidden = !willOpen;
-  menuButton.setAttribute("aria-expanded", String(willOpen));
-  document.body.classList.toggle("menu-open", willOpen);
-});
-
-mobileMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
-});
 
 const revealItems = document.querySelectorAll(".reveal-item");
 if (reducedMotion.matches) {
@@ -56,31 +15,6 @@ if (reducedMotion.matches) {
     { threshold: 0.22 }
   );
   revealItems.forEach((item) => revealObserver.observe(item));
-}
-
-const serviceSteps = [...document.querySelectorAll("[data-service-step]")];
-const serviceVisuals = [...document.querySelectorAll("[data-service-visual]")];
-
-function setActiveService(index) {
-  serviceSteps.forEach((step) => step.classList.toggle("is-current", step.dataset.serviceStep === index));
-  serviceVisuals.forEach((visual) => {
-    const isActive = visual.dataset.serviceVisual === index;
-    visual.classList.toggle("is-active", isActive);
-    visual.setAttribute("aria-hidden", String(!isActive));
-  });
-}
-
-if (serviceSteps.length && serviceVisuals.length) {
-  const serviceObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveService(visible.target.dataset.serviceStep);
-    },
-    { rootMargin: "-32% 0px -42% 0px", threshold: [0.1, 0.35, 0.6] }
-  );
-  serviceSteps.forEach((step) => serviceObserver.observe(step));
 }
 
 const caseSections = [...document.querySelectorAll("[data-case-section]")];
@@ -189,58 +123,3 @@ if (tiltSurface && !reducedMotion.matches && window.matchMedia("(pointer: fine)"
     if (!frameId) frameId = requestAnimationFrame(updateTilt);
   });
 }
-
-function showError(field, message) {
-  field.setAttribute("aria-invalid", "true");
-  field.setAttribute("aria-describedby", `${field.id}-error`);
-  document.getElementById(`${field.id}-error`).textContent = message;
-}
-
-function clearError(field) {
-  field.removeAttribute("aria-invalid");
-  field.removeAttribute("aria-describedby");
-  const error = document.getElementById(`${field.id}-error`);
-  if (error) error.textContent = "";
-}
-
-form?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = form.elements.name;
-  const email = form.elements.email;
-  const brief = form.elements.brief;
-  const company = form.elements.company;
-  const status = form.querySelector("[data-form-status]");
-  let valid = true;
-
-  [name, email, brief].forEach(clearError);
-  status.textContent = "";
-
-  if (!name.value.trim()) {
-    showError(name, "Please add your name.");
-    valid = false;
-  }
-
-  if (!email.validity.valid || !email.value.trim()) {
-    showError(email, "Please add a valid email address.");
-    valid = false;
-  }
-
-  if (!brief.value.trim()) {
-    showError(brief, "Please share a little about the work.");
-    valid = false;
-  }
-
-  if (!valid) {
-    form.querySelector("[aria-invalid='true']")?.focus();
-    status.textContent = "Please check the highlighted fields.";
-    return;
-  }
-
-  const subject = encodeURIComponent(`Project conversation from ${name.value.trim()}`);
-  const body = encodeURIComponent(
-    `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nCompany: ${company.value.trim() || "Not provided"}\n\nProject context:\n${brief.value.trim()}`
-  );
-  status.textContent = "Opening your email app with this note ready to send.";
-  const contactEmail = form.dataset.contactEmail || "designlowbae@gmail.com";
-  window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-});
