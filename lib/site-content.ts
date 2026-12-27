@@ -219,12 +219,12 @@ export const defaultSiteContent: SiteContentMap = {
     homeSeo: {
       title: "Chukwulobe Chikadibia | Digital Product Designer",
       description: "Chukwulobe Chikadibia designs thoughtful mobile products, web experiences, interaction systems, and Framer builds.",
-      socialImageUrl: "/assets/share.jpg",
+      socialImageUrl: "/assets/share-card.jpg",
     },
     studioSeo: {
       title: "Lowbe Studio | Experiments by Chukwulobe Chikadibia",
       description: "Lowbe Studio is Chukwulobe Chikadibia's experimental practice for design components, Framer studies, landing pages, interaction systems, and small digital products.",
-      socialImageUrl: "/assets/share.jpg",
+      socialImageUrl: "/assets/share-card.jpg",
     },
     themeColor: "#050505",
   },

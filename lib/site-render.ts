@@ -1,7 +1,7 @@
 import studioTemplate from "@/templates/studio.html?raw";
 
 import { escapeHtml } from "@/lib/markdown";
-import { CV_URL, askPanel, closing, dock, signatureSymbol, siteHeader, writtenSignature } from "@/lib/chrome";
+import { CV_URL, askPanel, closing, dock, shareTags, signatureSymbol, siteHeader, writtenSignature } from "@/lib/chrome";
 import { projectArt } from "@/lib/project-art";
 import { shots, type Shot } from "@/lib/shots";
 import type { Project } from "@/lib/types";
@@ -15,17 +15,13 @@ function section(html: string, className: string, replacement: string): string {
   return html.replace(pattern, replacement);
 }
 
-function head(html: string, seo: SeoFields, themeColor: string, heroUrl: string, origin: string): string {
+function head(html: string, seo: SeoFields, themeColor: string, heroUrl: string, origin: string, siteName: string): string {
   let result = html
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${e(seo.description)}" />`)
     .replace(/<meta name="theme-color" content="[^"]*" \/>/, `<meta name="theme-color" content="${e(themeColor)}" />`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${e(seo.title)}</title>`)
     .replace(/<link rel="preload" href="[^"]*" as="image" fetchpriority="high" \/>/, `<link rel="preload" href="${e(heroUrl)}" as="image" fetchpriority="high" />`);
-  const socialImage = seo.socialImageUrl ? new URL(seo.socialImageUrl, origin).href : "";
-  const social = socialImage
-    ? `<meta property="og:image" content="${e(socialImage)}" /><meta name="twitter:image" content="${e(socialImage)}" /><meta name="twitter:card" content="summary_large_image" />`
-    : `<meta name="twitter:card" content="summary" />`;
-  result = result.replace("</head>", `<meta property="og:title" content="${e(seo.title)}" /><meta property="og:description" content="${e(seo.description)}" />${social}</head>`);
+  result = result.replace("</head>", `${shareTags({ title: seo.title, description: seo.description, image: seo.socialImageUrl, url: `${origin}/studio/`, siteName })}</head>`);
   return result;
 }
 
@@ -85,9 +81,8 @@ function workSection(projects: Project[], content: SiteContentMap): string {
   </section>`;
 }
 
-function page(options: { seo: SeoFields; themeColor: string; origin: string; bodyClass: string; styles: string[]; body: string }): string {
-  const { seo, themeColor, origin, bodyClass, styles, body } = options;
-  const image = seo.socialImageUrl ? new URL(seo.socialImageUrl, origin).href : "";
+function page(options: { seo: SeoFields; siteName: string; themeColor: string; origin: string; bodyClass: string; styles: string[]; body: string }): string {
+  const { seo, siteName, themeColor, origin, bodyClass, styles, body } = options;
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -96,12 +91,10 @@ function page(options: { seo: SeoFields; themeColor: string; origin: string; bod
     <meta name="description" content="${e(seo.description)}" />
     <meta name="theme-color" content="${e(themeColor)}" />
     <title>${e(seo.title)}</title>
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:title" content="${e(seo.title)}" />
-    <meta property="og:description" content="${e(seo.description)}" />
-    ${image ? `<meta property="og:image" content="${e(image)}" /><meta name="twitter:image" content="${e(image)}" /><meta name="twitter:card" content="summary_large_image" />` : '<meta name="twitter:card" content="summary" />'}
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    ${shareTags({ title: seo.title, description: seo.description, image: seo.socialImageUrl, url: `${origin}/`, siteName })}
     <link rel="preload" href="/assets/inter-tight-variable.woff2" as="font" type="font/woff2" crossorigin />
     ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join("")}
     <script src="/site.js" defer></script>
@@ -116,6 +109,7 @@ function page(options: { seo: SeoFields; themeColor: string; origin: string; bod
 export function renderHomePage(content: SiteContentMap, projects: Project[], origin: string): string {
   const { home, services, settings } = content;
   return page({
+    siteName: content.navigation.portfolioWordmark,
     seo: settings.homeSeo,
     themeColor: settings.themeColor,
     origin,
@@ -167,7 +161,7 @@ function studioRing(content: SiteContentMap): string {
 
 export function renderStudioPage(content: SiteContentMap, projects: Project[], origin: string): string {
   const { studio, settings } = content;
-  let html = head(studioTemplate, settings.studioSeo, settings.themeColor, studio.heroImage.url, origin);
+  let html = head(studioTemplate, settings.studioSeo, settings.themeColor, studio.heroImage.url, origin, content.navigation.portfolioWordmark);
   html = html.replace(/<body class="studio-page">/, `<body class="studio-page">${signatureSymbol()}`);
   html = html.replace(/<header class="site-header studio-header">[\s\S]*?<\/header>/, siteHeader(content, "studio"));
   html = section(html, "studio-hero", studioRing(content));

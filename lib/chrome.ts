@@ -5,6 +5,18 @@ import type { Project } from "@/lib/types";
 
 type Page = "home" | "case" | "studio";
 
+/** Tags that build the link preview in chat apps, LinkedIn and X. */
+export function shareTags(options: { title: string; description: string; image: string; url: string; siteName: string }): string {
+  const { title, description, url, siteName } = options;
+  const image = options.image && url ? new URL(options.image, url).href : "";
+  const size = image.endsWith("/assets/share-card.jpg")
+    ? `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A name card for Chukwulobe Chikadibia, digital product designer, signed Lowbae" />`
+    : "";
+  return `<meta property="og:type" content="website" /><meta property="og:site_name" content="${e(siteName)}" /><meta property="og:title" content="${e(title)}" /><meta property="og:description" content="${e(description)}" />${url ? `<meta property="og:url" content="${e(url)}" />` : ""}${
+    image ? `<meta property="og:image" content="${e(image)}" />${size}<meta name="twitter:image" content="${e(image)}" /><meta name="twitter:card" content="summary_large_image" />` : '<meta name="twitter:card" content="summary" />'
+  }`;
+}
+
 /** The public CV. It leaves out the phone number that the private copy carries. */
 export const CV_URL = "/cv/Chukwulobe-Ichoku-Product-Designer-CV.pdf";
 

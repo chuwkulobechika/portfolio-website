@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/types";
 import { escapeHtml, renderMarkdown } from "@/lib/markdown";
-import { askPanel, closing, dock, signatureSymbol, siteHeader } from "@/lib/chrome";
+import { askPanel, closing, dock, shareTags, signatureSymbol, siteHeader } from "@/lib/chrome";
 import { hasProjectArt, projectArt } from "@/lib/project-art";
 import { defaultSiteContent, type SiteContentMap } from "@/lib/site-content";
 import type { StudioWork } from "@/lib/studio-work";
@@ -25,6 +25,7 @@ function galleryMarkup(project: Project): string {
 }
 
 type StoryPage = {
+  path: string;
   title: string;
   description: string;
   accent: string;
@@ -40,8 +41,7 @@ type StoryPage = {
 function storyPage(page: StoryPage, projects: Project[], content: SiteContentMap, origin: string): string {
   const { navigation: nav, settings } = content;
   const e = escapeHtml;
-  const shareImage = origin && settings.homeSeo.socialImageUrl ? e(new URL(settings.homeSeo.socialImageUrl, origin).href) : "";
-  const share = `<meta property="og:title" content="${e(page.title)} | ${e(nav.portfolioWordmark)}" /><meta property="og:description" content="${e(page.description)}" />${shareImage ? `<meta property="og:image" content="${shareImage}" /><meta name="twitter:image" content="${shareImage}" /><meta name="twitter:card" content="summary_large_image" />` : ""}`;
+  const share = shareTags({ title: `${page.title} | ${nav.portfolioWordmark}`, description: page.description, image: settings.homeSeo.socialImageUrl, url: origin && `${origin}${page.path}`, siteName: nav.portfolioWordmark });
   const next = page.next
     ? `<a class="next-project" href="${e(page.next.href)}"><div><span>${e(page.next.kicker)}</span><strong>${e(page.next.title)}</strong></div><span class="next-arrow" aria-hidden="true">↗</span></a>`
     : "";
@@ -54,9 +54,9 @@ function storyPage(page: StoryPage, projects: Project[], content: SiteContentMap
     <meta name="theme-color" content="${e(settings.themeColor)}" />
     <title>${e(page.title)} | ${e(nav.portfolioWordmark)}</title>
     ${share}
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="preload" href="/assets/inter-tight-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/case-study.css" />
     <link rel="stylesheet" href="/site.css" />
@@ -95,6 +95,7 @@ export function renderCaseStudy(project: Project, nextProject: Project | null, p
   const heroImage = project.heroImageUrl || project.cardImageUrl;
   return storyPage(
     {
+      path: `/work/${project.slug}/`,
       title: project.title,
       description: project.shortDescription,
       accent: project.accentColor,
@@ -120,6 +121,7 @@ export function renderStudioWork(work: StudioWork, next: StudioWork, projects: P
     : "";
   return storyPage(
     {
+      path: `/studio/${work.slug}/`,
       title: work.title,
       description: work.summary,
       accent: work.accent,
